@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A numerical semigroup is an additive submonoid $S$ of $\\mathbb N_0$ with finite complement. Its genus is the number of gaps $g=\\#(\\mathbb N_0\\setminus S)$ and its multiplicity $m$ is its least positive element. For $g\\ge3$, write $F_1>F_2>F_3$ for its three largest gaps. The count $t_{g,r}$ includes exactly the semigroups of genus $g$ with $m\\le g-2$ for which $(S\\setminus\\{m\\})\\cup\\{F_3\\}$ is a numerical semigroup and $\\#\\{s\\in S:0<s\\le g-2\\}=r$. The swap already contains zero and has finite complement, so its validity is equivalent to additive closure.",
+      "id": "eligibility-and-count",
+      "lean_fragment": "/-- The complement of the additive submonoid in the nonnegative integers. -/\ndef serradillaGaps (S : AddSubmonoid ℕ) : Set ℕ :=\n  {n | n ∉ S}\n\n/-- Section 6 counts the positive members through genus minus two, inclusive. -/\ndef serradillaDepthSet (S : AddSubmonoid ℕ) (g : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ n ≤ g - 2 ∧ n ∈ S}\n\n/-- Eligibility for the serradillaCount in Section 6. -/\ndef serradillaEligible (g r : ℕ) (S : AddSubmonoid ℕ) : Prop :=\n  ((serradillaGaps S).Finite ∧ (serradillaGaps S).ncard = g) ∧ (serradillaDepthSet S g).ncard = r ∧\n    ∃ m F1 F2 F3 : ℕ,\n      IsLeast {n : ℕ | 0 < n ∧ n ∈ S} m ∧ m ≤ g - 2 ∧\n      (F3 < F2 ∧ F2 < F1 ∧ F1 ∉ S ∧ F2 ∉ S ∧ F3 ∉ S ∧\n        ∀ n : ℕ, F3 < n → n ∉ S → n = F1 ∨ n = F2) ∧\n      (let T := insert F3 ((S : Set ℕ) \\ {m})\n       ∀ a b : ℕ, a ∈ T → b ∈ T → a + b ∈ T)\n\n/-- The number of serradillaEligible semigroups of genus g and depth r. -/\nnoncomputable def serradillaCount (g r : ℕ) : ℕ :=\n  Set.ncard {S : AddSubmonoid ℕ | serradillaEligible g r S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every fixed nonnegative integer $j$, the number $t_{g,\\lfloor g/2\\rfloor-2-j}$ is eventually constant as the genus $g$ tends to infinity. Equivalently, prove that\n$$\n\\forall j\\in\\mathbb N_0\\ \\exists G,c\\in\\mathbb N_0\\ \\forall g\\ge G,\\qquad\nt_{g,\\lfloor g/2\\rfloor-2-j}=c.\n$$\nThe depth in this formula is positive for all sufficiently large $g$.",
+      "id": "stabilization",
+      "lean_fragment": "/-- Question 8.1, second clause, in arXiv:2612.26281v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ j : ℕ, ∃ G c : ℕ, ∀ g : ℕ, G ≤ g →\n    serradillaCount g (g / 2 - 2 - j) = c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93dd504a86f0b9870f6e9feaddc09385babf0fb4",
+  "reading": {
+    "en": {
+      "contribution": "The proof pairs eligible semigroups in successive genera by shifting their odd members and keeping their even members fixed. This gives an explicit genus from which the counts agree.",
+      "credit": "José Miguel Serradilla-Merinero posed the question. Maria Bras-Amorós proved the analogous stabilization result for ordinarization. The cited Trureturing development proves stabilization for tri-ordinarization.",
+      "motivation": "Ordinarization counts eventually settle at a fixed distance below maximum depth. The question asks whether tri-ordinarization depth counts also settle in this way.",
+      "statement": "Prove that for every fixed nonnegative integer $j$, the number $t_{g,\\lfloor g/2\\rfloor-2-j}$ is eventually constant as the genus $g$ tends to infinity. Equivalently, prove that\n$$\n\\forall j\\in\\mathbb N_0\\ \\exists G,c\\in\\mathbb N_0\\ \\forall g\\ge G,\\qquad\nt_{g,\\lfloor g/2\\rfloor-2-j}=c.\n$$\nThe depth in this formula is positive for all sufficiently large $g$.",
+      "title": "Eventual stabilization of tri-ordinarization counts at fixed deficit"
+    },
+    "zh": {
+      "contribution": "证明通过平移奇数元素并保持偶数元素原位，在相邻亏格的合格数值半群之间建立一一对应，由此给出计数开始恒定的明确亏格门槛。",
+      "credit": "José Miguel Serradilla-Merinero 提出了这个问题。Maria Bras-Amorós 证明了普通化计数的相应结果。所引的 Trureturing 形式化工作证明了三阶普通化计数的稳定性。",
+      "motivation": "普通化计数在距最大深度固定距离时最终会恒定。这里问的是三阶普通化的深度计数是否也有这一性质。",
+      "statement": "证明对每个固定的非负整数 $j$，当亏格 $g$ 趋于无穷时，计数 $t_{g,\\lfloor g/2\\rfloor-2-j}$ 最终恒定。等价地，证明\n$$\n\\forall j\\in\\mathbb N_0\\ \\exists G,c\\in\\mathbb N_0\\ \\forall g\\ge G,\\qquad\nt_{g,\\lfloor g/2\\rfloor-2-j}=c.\n$$\n当 $g$ 充分大时，式中的深度为正。",
+      "title": "固定深度亏量下三阶普通化计数的最终稳定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-195705-2C3E-SerradillaMerineroTriOrdinarizationStability",
+  "review_scope": {
+    "boundary_cases": "Three distinct gaps force g ≥ 3, and the least positive member lies in the depth set, forcing r ≥ 1. Natural subtraction can truncate at small genera. For any fixed j the displayed depth is positive from g = 2j + 6 onward, and an existential threshold can always be raised to that point.",
+    "correspondence": {
+      "conclusion": "For every natural j there are natural witnesses G and c such that every genus g ≥ G has the same count c at depth floor(g / 2) − 2 − j.",
+      "correspondence": "The English frozen definitions and proposition match the paper. The English production fields are byte-equal to their frozen README text, and the Chinese fields preserve the mathematical conditions and the quantifier order at the same publication revision.",
+      "definitions": "The target uses additive submonoids of the nonnegative integers with a finite gap set of exact cardinality g. It uses the least positive member, counts all positive members through g − 2 inclusive, and selects the third-largest gap by ordering three gaps and requiring that exactly two gaps lie above the third.",
+      "hypotheses": "Eligibility requires m ≤ g − 2 and additive closure of the set obtained by removing m and inserting the third-largest gap. The initial hypotheses retain zero and preserve the size of the gap set under this exchange.",
+      "reviewer": "site-review-flNcpCumQfQJnfFzMWAeX1W5MIN0El8jidAnG2J9RFU",
+      "scope": "The fixed-deficit stabilization clause of Question 8.1. The first clause asks for monotonicity at fixed depth. Questions 8.2 and 8.3 address higher swaps and convergence rates.",
+      "source_statement": "Section 8, Question 8.1, second clause, p. 18 of arXiv:2612.26281v1 asks for stabilization at each fixed deficit. Section 6, pp. 13–14, defines the depth and the count in equation (1)."
+    },
+    "dependencies": "The frozen target imports Mathlib. The submitted proof imports the pinned Trureturing stabilization module with its parity dependency and uses Batteries to access private declarations for the bridge.",
+    "domains": "The semigroup carrier, gaps, genus, depth, deficit, threshold, and limiting count range over the nonnegative integers. Each family contains semigroups as elements.",
+    "nonvacuity": "The set of eligible semigroups is finite at fixed genus because membership at and above twice the genus is automatic. Each fixed deficit has infinitely many genera beyond any threshold. The paper gives one eligible semigroup at maximum depth for every genus at least twelve.",
+    "preparer": "site-publication-93dd504a86f0b9870f6e9feaddc09385babf0fb4",
+    "reviewer": "site-review-flNcpCumQfQJnfFzMWAeX1W5MIN0El8jidAnG2J9RFU",
+    "source_sha256": "e7a8afeb68c1568b8dc58ae7d5945f05070ea84d18edb76d2ffa7be5275cd615",
+    "target_digest": "ada198acb7df495a9b1f2d8e0261d67d62d0c01971642be0e70c92a4710f3e60"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Miguel Serradilla-Merinero"
+    ],
+    "locator": "Section 8, Question 8.1, second clause, p. 18.",
+    "path": "README.md",
+    "prior_credit": "José Miguel Serradilla-Merinero posed the question and proved the zero-deficit case for genus at least 12. The pinned Trureturing development supplies the adjacent-genus bijection and the stabilization proof for every fixed deficit.",
+    "revision": "93dd504a86f0b9870f6e9feaddc09385babf0fb4",
+    "sha256": "e7a8afeb68c1568b8dc58ae7d5945f05070ea84d18edb76d2ffa7be5275cd615"
+  },
+  "source_digest": "e7a8afeb68c1568b8dc58ae7d5945f05070ea84d18edb76d2ffa7be5275cd615",
+  "sources": {
+    "README.md": {
+      "sha256": "e7a8afeb68c1568b8dc58ae7d5945f05070ea84d18edb76d2ffa7be5275cd615"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n\n\n/-- The complement of the additive submonoid in the nonnegative integers. -/\ndef serradillaGaps (S : AddSubmonoid ℕ) : Set ℕ :=\n  {n | n ∉ S}\n\n/-- Section 6 counts the positive members through genus minus two, inclusive. -/\ndef serradillaDepthSet (S : AddSubmonoid ℕ) (g : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ n ≤ g - 2 ∧ n ∈ S}\n\n/-- Eligibility for the serradillaCount in Section 6. -/\ndef serradillaEligible (g r : ℕ) (S : AddSubmonoid ℕ) : Prop :=\n  ((serradillaGaps S).Finite ∧ (serradillaGaps S).ncard = g) ∧ (serradillaDepthSet S g).ncard = r ∧\n    ∃ m F1 F2 F3 : ℕ,\n      IsLeast {n : ℕ | 0 < n ∧ n ∈ S} m ∧ m ≤ g - 2 ∧\n      (F3 < F2 ∧ F2 < F1 ∧ F1 ∉ S ∧ F2 ∉ S ∧ F3 ∉ S ∧\n        ∀ n : ℕ, F3 < n → n ∉ S → n = F1 ∨ n = F2) ∧\n      (let T := insert F3 ((S : Set ℕ) \\ {m})\n       ∀ a b : ℕ, a ∈ T → b ∈ T → a + b ∈ T)\n\n/-- The number of serradillaEligible semigroups of genus g and depth r. -/\nnoncomputable def serradillaCount (g r : ℕ) : ℕ :=\n  Set.ncard {S : AddSubmonoid ℕ | serradillaEligible g r S}\n\n\n/-- Question 8.1, second clause, in arXiv:2612.26281v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ j : ℕ, ∃ G c : ℕ, ∀ g : ℕ, G ≤ g →\n    serradillaCount g (g / 2 - 2 - j) = c\n\n",
+    "state": "preparing",
+    "target_digest": "ada198acb7df495a9b1f2d8e0261d67d62d0c01971642be0e70c92a4710f3e60"
+  },
+  "target_id": "proposition"
+}
