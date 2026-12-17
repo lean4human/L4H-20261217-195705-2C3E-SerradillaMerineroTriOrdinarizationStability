@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ada198acb7df495a9b1f2d8e0261d67d62d0c01971642be0e70c92a4710f3e60",
-      "source": {
-        "revision": "93dd504a86f0b9870f6e9feaddc09385babf0fb4",
-        "path": "README.md",
-        "sha256": "e7a8afeb68c1568b8dc58ae7d5945f05070ea84d18edb76d2ffa7be5275cd615",
-        "authors": [
-          "José Miguel Serradilla-Merinero"
-        ],
-        "locator": "Section 8, Question 8.1, second clause, p. 18.",
-        "prior_credit": "José Miguel Serradilla-Merinero posed the question and proved the zero-deficit case for genus at least 12. The pinned Trureturing development supplies the adjacent-genus bijection and the stabilization proof for every fixed deficit."
-      },
       "reading": {
         "en": {
           "statement": "Prove that for every fixed nonnegative integer $j$, the number $t_{g,\\lfloor g/2\\rfloor-2-j}$ is eventually constant as the genus $g$ tends to infinity. Equivalently, prove that\n$$\n\\forall j\\in\\mathbb N_0\\ \\exists G,c\\in\\mathbb N_0\\ \\forall g\\ge G,\\qquad\nt_{g,\\lfloor g/2\\rfloor-2-j}=c.\n$$\nThe depth in this formula is positive for all sufficiently large $g$.",
@@ -35,7 +23,43 @@
           "title": "固定深度亏量下三阶普通化计数的最终稳定性",
           "value": "证明当亏格充分大时，距最大深度固定距离的三阶普通化计数只依赖于该距离。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Three distinct gaps force g ≥ 3, and the least positive member lies in the depth set, forcing r ≥ 1. Natural subtraction can truncate at small genera. For any fixed j the displayed depth is positive from g = 2j + 6 onward, and an existential threshold can always be raised to that point.",
+        "correspondence": {
+          "conclusion": "For every natural j there are natural witnesses G and c such that every genus g ≥ G has the same count c at depth floor(g / 2) − 2 − j.",
+          "correspondence": "The English frozen definitions and proposition match the paper. The English production fields are byte-equal to their frozen README text, and the Chinese fields preserve the mathematical conditions and the quantifier order at the same publication revision.",
+          "definitions": "The target uses additive submonoids of the nonnegative integers with a finite gap set of exact cardinality g. It uses the least positive member, counts all positive members through g − 2 inclusive, and selects the third-largest gap by ordering three gaps and requiring that exactly two gaps lie above the third.",
+          "hypotheses": "Eligibility requires m ≤ g − 2 and additive closure of the set obtained by removing m and inserting the third-largest gap. The initial hypotheses retain zero and preserve the size of the gap set under this exchange.",
+          "reviewer": "site-review-flNcpCumQfQJnfFzMWAeX1W5MIN0El8jidAnG2J9RFU",
+          "scope": "The fixed-deficit stabilization clause of Question 8.1. The first clause asks for monotonicity at fixed depth. Questions 8.2 and 8.3 address higher swaps and convergence rates.",
+          "source_statement": "Section 8, Question 8.1, second clause, p. 18 of arXiv:2612.26281v1 asks for stabilization at each fixed deficit. Section 6, pp. 13–14, defines the depth and the count in equation (1)."
+        },
+        "dependencies": "The frozen target imports Mathlib. The submitted proof imports the pinned Trureturing stabilization module with its parity dependency and uses Batteries to access private declarations for the bridge.",
+        "domains": "The semigroup carrier, gaps, genus, depth, deficit, threshold, and limiting count range over the nonnegative integers. Each family contains semigroups as elements.",
+        "evidence": {
+          "audit_sha256": "ee9643070a2fd97af791378ac9cb99952845e18123d14755c3c8d888bbabeb07",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0d8b6782509696963ca7b6f93325980a4c35bbe36a95f4b1284d9a4b93433029"
+        },
+        "nonvacuity": "The set of eligible semigroups is finite at fixed genus because membership at and above twice the genus is automatic. Each fixed deficit has infinitely many genera beyond any threshold. The paper gives one eligible semigroup at maximum depth for every genus at least twelve.",
+        "preparer": "site-publication-93dd504a86f0b9870f6e9feaddc09385babf0fb4",
+        "reviewer": "site-review-flNcpCumQfQJnfFzMWAeX1W5MIN0El8jidAnG2J9RFU",
+        "source_sha256": "e7a8afeb68c1568b8dc58ae7d5945f05070ea84d18edb76d2ffa7be5275cd615",
+        "target_digest": "ada198acb7df495a9b1f2d8e0261d67d62d0c01971642be0e70c92a4710f3e60"
+      },
+      "source": {
+        "authors": [
+          "José Miguel Serradilla-Merinero"
+        ],
+        "locator": "Section 8, Question 8.1, second clause, p. 18.",
+        "path": "README.md",
+        "prior_credit": "José Miguel Serradilla-Merinero posed the question and proved the zero-deficit case for genus at least 12. The pinned Trureturing development supplies the adjacent-genus bijection and the stabilization proof for every fixed deficit.",
+        "revision": "93dd504a86f0b9870f6e9feaddc09385babf0fb4",
+        "sha256": "e7a8afeb68c1568b8dc58ae7d5945f05070ea84d18edb76d2ffa7be5275cd615"
+      },
+      "state": "ready",
+      "target_digest": "ada198acb7df495a9b1f2d8e0261d67d62d0c01971642be0e70c92a4710f3e60"
     }
   }
 }

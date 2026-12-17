@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Genus below three cannot supply the gap witnesses. Equality at m = g − 2 is allowed and contributes a depth member. Depth zero cannot satisfy eligibility. The closure test includes equal summands and thus tests twice the inserted gap.",
+      "clause": "eligibility-and-count",
+      "conclusion": "At positive depth the eligible family is exactly the family counted by t_{g,r} in Section 6 and equation (1).",
+      "definitions": "Finite complement and exact gap-set cardinality g recover numerical semigroups of genus g. IsLeast fixes the least positive member m. The depth set counts positive members up to and including g − 2. The strict ordering and gap predicates give exactly F1 and F2 above F3, so F3 has the required rank. Set.ncard counts submonoids, so each semigroup is counted once.",
+      "dependencies": "Section 2 and Definition 2.2 supply the set-theoretic definitions. Section 6 supplies the depth and counted domain. The Lean bridge uses the pinned private genus, depth, gap, swap and finiteness declarations and Mathlib cardinality lemmas.",
+      "hypotheses": "The natural-domain inequality is m ≤ g − 2. The swap removes exactly m and adds exactly F3. Removing the positive m keeps zero, and exchanging one nongap and one gap preserves both finiteness and the cardinality of the complement. Additive closure is therefore the remaining condition for the swap to be a numerical semigroup.",
+      "nonvacuity": "For fixed genus g, any gap n gives at least one gap in each distinct pair {a, n − a} with 0 ≤ a ≤ n − a. Thus n ≥ 2g is impossible for a gap. The family injects into the subsets of the numbers below 2g, as in finite_t3Family, so its natural cardinality is a genuine finite count.",
+      "quantifiers": "Each family ranges over additive submonoids of ℕ at fixed g and r. The witnesses m, F1, F2 and F3 belong to the naturals. The rank test ranges over every gap above F3 and the closure test ranges over every pair of elements of the swapped set.",
+      "scope_and_credit": "Serradilla-Merinero defines the transform and the counted family. Both administrative locales retain the same genus, least positive element, inclusive bound, third gap and closure conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The depth is positive for g ≥ 2j + 6, so the witness genus excludes truncation. The bound is sufficient and is nonoptimal as a general prescription, as the source gives constancy from genus twelve at j = 0 where the wrapper uses eighteen.",
+      "clause": "stabilization",
+      "conclusion": "The target asks for eventual constancy. The wrapper supplies c as the upstream count at genus 6j + 18 and depth 2j + 7, which is also the frozen count there by the cardinality bridge.",
+      "definitions": "Natural division by two is floor division. The depth uses g / 2 − 2 − j. At every sufficiently large genus natural subtraction agrees with ordinary subtraction in the source expression.",
+      "dependencies": "The pinned t3Count_stabilizes theorem transfers the count across consecutive genera using an equivalence that shifts odd membership by two and fixes even membership. Its parity lemma is proved in the supplied companion module. The wrapper transfers eligibility and the finite family cardinality to the frozen target.",
+      "hypotheses": "Fix any nonnegative deficit. The target applies the count at all genera in a tail. The proof chooses G = 6j + 18 and applies the upstream theorem under G ≤ g.",
+      "nonvacuity": "The universal condition applies to every genus from G onward. Theorem 6.4 gives the nonzero count one at zero deficit for all g ≥ 12. The source permits zero as the eventual constant at any deficit where the eligible family is empty throughout the tail.",
+      "quantifiers": "The order is ∀ j : ℕ, ∃ G c : ℕ, ∀ g : ℕ, G ≤ g → equality. Both witnesses may depend on j and are fixed before g is chosen. The genus quantifier covers both parities.",
+      "scope_and_credit": "Serradilla-Merinero posed this clause and cited Bras-Amorós’s result on ordinarization as precedent. The Trureturing development supplies the stabilization proof and the import wrapper connects it to this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0d8b6782509696963ca7b6f93325980a4c35bbe36a95f4b1284d9a4b93433029",
+  "repository": "lean4human/L4H-20261217-195705-2C3E-SerradillaMerineroTriOrdinarizationStability",
+  "reviewer_operation": "site-review-flNcpCumQfQJnfFzMWAeX1W5MIN0El8jidAnG2J9RFU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The supplied v1 paper text identifies the author and date and gives the exact two-clause Question 8.1 on p. 18. Section 2 on p. 3 defines the semigroup, multiplicity and genus. Definition 2.2 on p. 4 defines the ordered gaps and their swap. Section 6 on p. 13 fixes the domain and positive depth, and equation (1) on p. 14 identifies the counted family. Theorem 6.4 establishes the maximum-depth baseline from genus twelve, and the question cites Bras-Amorós’s Theorem 13 as precedent. The first clause of Question 8.1 concerns comparison between consecutive genera at a fixed depth. Question 8.2 separately asks which higher-swap orbits stay within numerical semigroups and about polynomial growth of type A failures. Question 8.3 asks about the convergence rates in Corollary 7.2 and Theorem 7.1. The imported statement covers the stabilization clause alone.",
+  "source_digest": "e7a8afeb68c1568b8dc58ae7d5945f05070ea84d18edb76d2ffa7be5275cd615",
+  "target_id": "proposition"
+}
