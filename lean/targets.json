@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-195705-2C3E-SerradillaMerineroTriOrdinarizationStability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ada198acb7df495a9b1f2d8e0261d67d62d0c01971642be0e70c92a4710f3e60",
+      "source": {
+        "revision": "93dd504a86f0b9870f6e9feaddc09385babf0fb4",
+        "path": "README.md",
+        "sha256": "e7a8afeb68c1568b8dc58ae7d5945f05070ea84d18edb76d2ffa7be5275cd615",
+        "authors": [
+          "José Miguel Serradilla-Merinero"
+        ],
+        "locator": "Section 8, Question 8.1, second clause, p. 18.",
+        "prior_credit": "José Miguel Serradilla-Merinero posed the question and proved the zero-deficit case for genus at least 12. The pinned Trureturing development supplies the adjacent-genus bijection and the stabilization proof for every fixed deficit."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for every fixed nonnegative integer $j$, the number $t_{g,\\lfloor g/2\\rfloor-2-j}$ is eventually constant as the genus $g$ tends to infinity. Equivalently, prove that\n$$\n\\forall j\\in\\mathbb N_0\\ \\exists G,c\\in\\mathbb N_0\\ \\forall g\\ge G,\\qquad\nt_{g,\\lfloor g/2\\rfloor-2-j}=c.\n$$\nThe depth in this formula is positive for all sufficiently large $g$.",
+          "title": "Eventual stabilization of tri-ordinarization counts at fixed deficit",
+          "value": "Establish that the tri-ordinarization count at a fixed distance below maximum depth eventually depends only on that distance."
+        },
+        "zh": {
+          "statement": "证明对每个固定的非负整数 $j$，当亏格 $g$ 趋于无穷时，计数 $t_{g,\\lfloor g/2\\rfloor-2-j}$ 最终恒定。等价地，证明\n$$\n\\forall j\\in\\mathbb N_0\\ \\exists G,c\\in\\mathbb N_0\\ \\forall g\\ge G,\\qquad\nt_{g,\\lfloor g/2\\rfloor-2-j}=c.\n$$\n当 $g$ 充分大时，式中的深度为正。",
+          "title": "固定深度亏量下三阶普通化计数的最终稳定性",
+          "value": "证明当亏格充分大时，距最大深度固定距离的三阶普通化计数只依赖于该距离。"
+        }
+      }
+    }
+  }
 }
